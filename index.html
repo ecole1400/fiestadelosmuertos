@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Fiesta de los Muertos</title>
+<meta name="claude:search" content="Fiesta de los Muertos, variante maison du jeu d'ardoises en famille. On règle le nombre de joueurs et le niveau (facile en images dès 6 ans, moyen, difficile adulte), chacun découvre en secret un personnage sur l'appareil qui passe de main en main, puis on retrouve qui était qui grâce aux mots indices. Décor de fête des morts mexicaine, violet nuit et soucis orange.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@700;900&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#2a1150;--bg2:#3a1a6b;--ink:#1b1340;--or:#ffa21f;--pk:#ff5fa2;--tq:#2ed3c6;--card:#fff7ea}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;color:#fff;font:700 17px/1.45 Nunito,system-ui,sans-serif;overflow-x:clip;
+  background:radial-gradient(circle at 50% 0,var(--bg2),var(--bg) 70%) fixed var(--bg)}
+h1,h2,b,.big,button{font-family:"Lilita One","Arial Rounded MT Bold",sans-serif;font-weight:400}
+h1{font-size:clamp(3rem,12vw,4.6rem);line-height:1;margin:0;color:var(--or)}
+h2{font-size:1.6rem;line-height:1.1;margin:0}
+p{margin:0}
+button{font-size:1.25rem;color:var(--ink);background:var(--card);border:3px solid var(--ink);border-radius:16px;min-height:52px;padding:8px 18px;cursor:pointer;box-shadow:0 5px 0 #12082a}
+button:active{transform:translateY(4px);box-shadow:0 1px 0 #12082a}
+:focus-visible{outline:4px solid var(--tq);outline-offset:3px}
+main{min-height:100%;max-width:640px;margin:auto;padding:max(20px,env(safe-area-inset-top)) 16px 28px;display:flex;flex-direction:column;justify-content:center;gap:20px}
+/* guirlande de papel picado */
+.picado{height:44px;margin:0 -16px;background:linear-gradient(90deg,var(--pk) 0 20%,var(--or) 0 40%,var(--tq) 0 60%,#ffd84a 0 80%,#b98bff 0);
+  -webkit-mask:conic-gradient(from 135deg at 50% 100%,#0000 90deg,#000 0) 0 0/48px 100%;mask:conic-gradient(from 135deg at 50% 100%,#0000 90deg,#000 0) 0 0/48px 100%}
+.panel{background:var(--card);color:var(--ink);border:3px solid var(--ink);border-radius:22px;padding:16px;display:grid;gap:12px;box-shadow:0 8px 0 #12082a}
+.lab{font:900 1rem Nunito,sans-serif}
+#nb{display:flex;align-items:center;gap:12px}
+#nb button{width:56px;padding:0;font-size:1.8rem}
+#nbv{flex:1;text-align:center;font:400 2.4rem "Lilita One",sans-serif}
+#levels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+#levels button{padding:8px 4px;display:grid;justify-items:center;gap:2px;line-height:1.1;box-shadow:none;background:#efe6d6}
+#levels button span{font:900 .85rem Nunito,sans-serif}
+#levels [aria-pressed=true]{background:var(--or);box-shadow:0 5px 0 var(--ink)}
+.go{background:var(--pk);color:#fff;font-size:1.5rem;min-height:62px}
+details{background:rgba(255,255,255,.08);border:2px solid rgba(255,255,255,.25);border-radius:18px;padding:4px 16px}
+summary{font:400 1.2rem "Lilita One",sans-serif;padding:10px 0;cursor:pointer}
+ol{margin:0 0 14px;padding-left:1.3em;display:grid;gap:6px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.top button{min-height:44px;font-size:1rem;padding:4px 14px}
+.who{text-align:center}
+.who .big{font-size:clamp(2.4rem,10vw,3.6rem);color:var(--or);display:block;line-height:1}
+/* carte personnage */
+.perso{background:var(--card);color:var(--ink);border:4px solid var(--ink);border-radius:26px;box-shadow:0 10px 0 #12082a;
+  min-height:min(52vh,380px);display:grid;place-items:center;align-content:center;gap:10px;padding:20px;text-align:center}
+.perso em{font:normal clamp(6rem,30vw,10rem)/1 "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}
+.perso b{font-size:clamp(2rem,9vw,3rem);line-height:1.05}
+.dos{background:repeating-conic-gradient(var(--pk) 0 30deg,#e84a8f 0 60deg);color:#fff}
+.dos svg{width:min(60%,220px);height:auto}
+.dos p{font:400 1.4rem "Lilita One",sans-serif;text-shadow:0 2px 0 var(--ink)}
+.dots{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.dots i{width:16px;height:16px;border-radius:50%;background:rgba(255,255,255,.25)}
+.dots i.ok{background:var(--tq)}.dots i.now{background:var(--or)}
+.steps{display:grid;gap:10px}
+.steps div{display:flex;gap:12px;align-items:flex-start;background:rgba(255,255,255,.08);border-radius:16px;padding:12px}
+.steps b{flex:none;width:40px;height:40px;border-radius:50%;background:var(--or);color:var(--ink);display:grid;place-items:center;font-size:1.3rem}
+/* table finale */
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px}
+#grid div{background:var(--card);color:var(--ink);border:3px solid var(--ink);border-radius:18px;padding:10px 8px 12px;text-align:center;display:grid;gap:4px;align-content:start}
+#grid .l{justify-self:center;width:40px;height:40px;border-radius:50%;background:var(--tq);display:grid;place-items:center;font:400 1.4rem "Lilita One",sans-serif}
+#grid em{font:normal 3.4rem/1.1 "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}
+#grid b{font-size:1.25rem;line-height:1.1;overflow-wrap:anywhere}
+#sol{display:grid;gap:10px}
+#sol button{display:flex;align-items:center;gap:12px;text-align:left;box-shadow:none;font-size:1.15rem}
+#sol button span{flex:1}
+#sol button i{font-style:normal;width:34px;height:34px;border:3px solid var(--ink);border-radius:10px;display:grid;place-items:center;flex:none}
+#sol [aria-pressed=true]{background:#b8f2d8}
+#score{text-align:center;font-size:1.8rem;color:var(--or)}
+@media (prefers-reduced-motion:no-preference){.perso{animation:pop .3s ease-out}@keyframes pop{from{transform:scale(.92)}}}
+</style>
+</head>
+<body>
+<main id="home">
+  <div class="picado" aria-hidden="true"></div>
+  <div style="text-align:center"><h1>Fiesta de los Muertos</h1><p>Chaque joueur reçoit un personnage secret. Les mots changent d'ardoise en ardoise… saurez-vous retrouver qui était qui ?</p></div>
+  <div class="panel">
+    <span class="lab">Nombre de joueurs</span>
+    <div id="nb"><button id="moins" aria-label="Un joueur de moins">−</button><span id="nbv" aria-live="polite"></span><button id="plus" aria-label="Un joueur de plus">+</button></div>
+    <span class="lab">Niveau</span>
+    <div id="levels"></div>
+  </div>
+  <button class="go" id="start">Distribuer les cartes</button>
+  <button id="resume" hidden>Reprendre la partie en cours</button>
+  <details><summary>Règles du jeu</summary><ol>
+    <li>Chaque joueur a une ardoise (ou un petit carnet) et un feutre.</li>
+    <li>L'appareil passe de main en main : chacun découvre son personnage en secret et l'écrit (ou le dessine, au niveau facile) sur son ardoise.</li>
+    <li>Tout le monde passe son ardoise à gauche. On lit le mot, on l'efface (ou on tourne la page) et on écrit un seul mot auquel il fait penser.</li>
+    <li>On recommence 4 fois. Le dernier mot ne doit pas dévoiler le personnage, mais aider à le retrouver.</li>
+    <li>On pose les ardoises au milieu. L'appareil montre tous les personnages, avec quelques intrus, chacun marqué d'une lettre.</li>
+    <li>Ensemble, on écrit une lettre à côté de chaque ardoise. Puis on regarde la solution et on compte les bonnes réponses.</li>
+  </ol></details>
+</main>
+
+<main id="deal" hidden>
+  <div class="top"><button data-home>Accueil</button><span class="lab" id="dealn"></span></div>
+  <div class="who"><span class="big" id="dealwho"></span><span id="dealtip"></span></div>
+  <div id="slot"></div>
+  <button class="go" id="dealbtn"></button>
+  <div class="dots" id="dots"></div>
+</main>
+
+<main id="play" hidden>
+  <div class="top"><button data-home>Accueil</button></div>
+  <div class="who"><span class="big">À vos ardoises !</span></div>
+  <div class="steps">
+    <div><b>1</b><p id="s1"></p></div>
+    <div><b>2</b><p>Passez l'ardoise à gauche. Lisez le mot, effacez-le, puis écrivez un seul mot auquel il vous fait penser.</p></div>
+    <div><b>3</b><p>Recommencez 4 fois, puis posez toutes les ardoises au milieu.</p></div>
+  </div>
+  <button class="go" id="totable">Afficher les personnages</button>
+  <button id="back">Revoir ma carte</button>
+</main>
+
+<main id="table" hidden>
+  <div class="top"><button data-home>Accueil</button><span class="lab" id="tabn"></span></div>
+  <h2>Qui se cache derrière chaque ardoise ?</h2>
+  <p>Écrivez ensemble une lettre à côté de chaque ardoise. Attention, il y a des intrus !</p>
+  <div id="grid"></div>
+  <button class="go" id="tosol">Voir la solution</button>
+</main>
+
+<main id="solution" hidden>
+  <div class="top"><button data-home>Accueil</button><button id="totab">Les cartes</button></div>
+  <h2>La solution</h2>
+  <p>Touchez chaque bonne réponse pour la compter.</p>
+  <div id="sol"></div>
+  <div id="score" class="big" aria-live="polite"></div>
+  <button class="go" id="again">Nouvelle partie</button>
+</main>
+
+<script>
+{
+// « image espace nom » au niveau facile ; une ligne par personnage, faciles à remplacer.
+const PERSOS={
+facile:`🎅 Père Noël|🧚 fée|🧙‍♀️ sorcière|🧛 vampire|🧜‍♀️ sirène|🦸 super-héros|🤖 robot|👻 fantôme|🤡 clown|🏴‍☠️ pirate|👸 princesse|🤴 prince|👽 extraterrestre|🧞 génie|🥷 ninja|🤠 cow-boy|👨‍🚀 astronaute|👨‍🚒 pompier|👮 policier|👩‍⚕️ docteur|🧑‍🍳 cuisinier|👶 bébé|🧟 zombie|🐉 dragon|🦄 licorne|🦁 lion|🐘 éléphant|🐒 singe|🐧 pingouin|🐶 chien|🐱 chat|🐰 lapin|🦊 renard|🐻 ours|🐸 grenouille|🦖 dinosaure|🐢 tortue|🦈 requin|🐙 pieuvre|🦉 hibou|🐝 abeille|🦋 papillon|🐷 cochon|🐮 vache|🐴 cheval|🐭 souris|🐯 tigre|🦒 girafe|🦓 zèbre|🐺 loup|🐼 panda|🐨 koala|🦘 kangourou|🐊 crocodile|🐍 serpent|🐌 escargot|🐞 coccinelle|🕷️ araignée|🐜 fourmi|🦀 crabe|🐳 baleine|🐬 dauphin|🐟 poisson|🦜 perroquet|🦅 aigle|🐔 poule|🦆 canard|🦢 cygne|🦩 flamant rose|🦚 paon|🐑 mouton|🐐 chèvre|🐫 chameau|🦔 hérisson|🐿️ écureuil|🦇 chauve-souris|🦛 hippopotame|🦏 rhinocéros|🦍 gorille|🦥 paresseux|🦦 loutre|🦭 phoque|🐤 poussin|🦌 cerf|🐗 sanglier|🦙 lama|🦝 raton laveur|🧝 elfe|🧙 magicien|👑 roi|🧑‍🌾 fermier|🧑‍🎨 peintre|🧑‍🔬 scientifique|👷 ouvrier|🧑‍🔧 mécanicien|🧑‍✈️ pilote|💂 garde royal|🕵️ détective|👰 mariée|🤶 Mère Noël|🧑‍🎤 chanteur|💃 danseuse|🏃 coureur|🏊 nageur|⛷️ skieur|🦹 super-méchant|🧌 troll|👹 ogre|⛄ bonhomme de neige|🧸 nounours|🐹 hamster|🐦 oiseau|🐓 coq|🦃 dindon|🕊️ colombe|🐛 chenille|🪱 ver de terre|🦗 criquet|🦂 scorpion|🦟 moustique|🦞 homard|🦐 crevette|🦑 calamar|🐡 poisson-globe|🐠 poisson tropical|🐂 taureau|🐃 buffle|🐏 bélier|🦬 bison|🦣 mammouth|🦕 diplodocus|🐆 léopard|🦨 mouffette|🦡 blaireau|🦫 castor|🐻‍❄️ ours polaire|🧑‍🏫 maîtresse|🧑‍⚖️ juge|🧑‍💻 informaticien|👼 ange|😈 petit diable|💀 squelette|🤺 escrimeur|🏇 jockey|🧗 grimpeur|🤹 jongleur|🚴 cycliste|🏄 surfeur|🤿 plongeur|🥊 boxeur`,
+moyen:`Harry Potter|Pikachu|Mario|Spider-Man|Batman|Elsa|Olaf|Shrek|Pinocchio|Cendrillon|Blanche-Neige|Peter Pan|Capitaine Crochet|Tintin|Astérix|Obélix|Mickey|Bob l'éponge|Dark Vador|Simba|Stitch|Nemo|Woody|Buzz l'Éclair|Le Petit Prince|Heidi|Fifi Brindacier|Robin des Bois|Zorro|Tarzan|Aladdin|Scooby-Doo|Garfield|Snoopy|Sonic|Les Schtroumpfs|Gargamel|Guillaume Tell|Roger Federer|Lionel Messi|Napoléon|Albert Einstein|Cléopâtre|Mozart|Hermione|Hulk|Iron Man|Superman|Wonder Woman|Captain America|Thor|Luigi|Bowser|Princesse Peach|Donkey Kong|Yoshi|Link|Lucky Luke|Gaston Lagaffe|Spirou|Titeuf|Kirikou|Mowgli|Baloo|Winnie l'ourson|Tigrou|Bambi|Dumbo|Raiponce|Ariel|Vaiana|Mulan|La Belle et la Bête|Maléfique|Ursula|Jafar|Timon et Pumbaa|Rémy de Ratatouille|Flash McQueen|WALL-E|Le Grinch|Les Minions|Po de Kung Fu Panda|Le Chat Potté|Tom et Jerry|Bugs Bunny|Titi et Grosminet|Popeye|Le Petit Chaperon rouge|Le Grand Méchant Loup|Hansel et Gretel|Usain Bolt|Kylian Mbappé|Cristiano Ronaldo|Christophe Colomb|Barbie|Totoro|Naruto|Goku|Sacha de Pokémon|Ladybug|Chat Noir|Pat'Patrouille|Peppa Pig|Masha et Michka|T'choupi|Petit Ours Brun|Babar|Barbapapa|Oui-Oui|Bob le bricoleur|Sam le pompier|Dora l'exploratrice|Bluey|Paddington|Pierre Lapin|Ernest et Célestine|Le Gruffalo|Le Petit Nicolas|Boule et Bill|Les Dalton|Rantanplan|Idéfix|Panoramix|Abraracourcix|Milou|Capitaine Haddock|Les Dupondt|Professeur Tournesol|Marsupilami|Iznogoud|Aurore|Cruella|Jack Sparrow|Pocahontas|Esmeralda|Tiana|Anna de La Reine des neiges|Maui|Mirabel d'Encanto|Miguel de Coco|Bourriquet|Porcinet|Fée Clochette|Mary Poppins|Les 101 Dalmatiens|Scar|Rafiki|Shere Khan|Kaa|Bagheera|Pluto|Donald|Picsou|Dingo|Minnie|Riri, Fifi et Loulou|Tic et Tac|Lilo|Sully de Monstres et Cie|Bob Razowski|M. Indestructible|Dory|Martin de Cars|Carl de Là-haut|Joie de Vice-Versa|Colère de Vice-Versa|Monsieur Patate|Jessie|Fiona|L'Âne de Shrek|Krokmou|Alex le lion|Les Pingouins de Madagascar|Scrat|Poppy des Trolls|Patrick l'étoile de mer|Homer Simpson|Bart Simpson|Fred Pierrafeu|Bip Bip et Coyote|Daffy Duck|Woody Woodpecker|Casper|Oggy et les Cafards|Zig et Sharko|Les Lapins Crétins|La Schtroumpfette|Le Grand Schtroumpf|Dracaufeu|Toad|Kirby|Pac-Man|Princesse Zelda|Steve de Minecraft|Creeper|Rayman|Ron Weasley|Dumbledore|Voldemort|Hagrid|Dobby|Gandalf|Frodon|Gollum|Maître Yoda|Luke Skywalker|Princesse Leia|Chewbacca|R2-D2|E.T.|King Kong|Godzilla|Indiana Jones|Alice au pays des merveilles|Le Chapelier fou|Willy Wonka|Matilda|Le Bon Gros Géant|Le Petit Poucet|Boucle d'or|Les Trois Petits Cochons|Jack et le haricot magique|Gulliver|Sinbad|Ali Baba|Saint Nicolas|Le lapin de Pâques|La petite souris|Le marchand de sable|Rudolphe le renne|Le Bonhomme de pain d'épice|Merlin l'Enchanteur|Le Roi Arthur|Les Trois Mousquetaires|Michael Jordan|Rafael Nadal|Serena Williams|Neymar|Zinédine Zidane|Michael Phelps|Simone Biles|Lara Gut-Behrami|Marco Odermatt|Stan Wawrinka|Granit Xhaka|Charlemagne|Thomas Pesquet|Taylor Swift|Stromae`,
+difficile:`Shakespeare|Molière|Victor Hugo|Marie Curie|Frida Kahlo|Picasso|Van Gogh|Léonard de Vinci|Jules César|Jeanne d'Arc|Louis XIV|Charles de Gaulle|Gandhi|Nelson Mandela|Martin Luther King|Che Guevara|Sigmund Freud|Charles Darwin|Galilée|Christophe Colomb|Marco Polo|Neil Armstrong|Charlie Chaplin|Marilyn Monroe|Elvis Presley|Michael Jackson|Freddie Mercury|Édith Piaf|Beethoven|Sherlock Holmes|James Bond|Dracula|Frankenstein|Don Quichotte|Ulysse|Hercule|Cupidon|Robinson Crusoé|Henri Dunant|Toutânkhamon|Gengis Khan|Steve Jobs|Mère Teresa|Le Corbusier|Coco Chanel|Albert Camus|Jean-Paul Sartre|Simone de Beauvoir|Simone Veil|Voltaire|Baudelaire|Rimbaud|Marcel Proust|Kafka|Dante|Homère|Platon|Aristote|Confucius|Bouddha|Karl Marx|Nietzsche|Descartes|Louis Pasteur|Isaac Newton|Nikola Tesla|Thomas Edison|Stephen Hawking|Alan Turing|Ada Lovelace|Rembrandt|Michel-Ange|Claude Monet|Salvador Dalí|Andy Warhol|Hokusai|Bach|Vivaldi|Chopin|Les Beatles|Bob Marley|Johnny Hallyday|Jacques Brel|Serge Gainsbourg|Audrey Hepburn|Alfred Hitchcock|Marie-Antoinette|Catherine de Médicis|Elizabeth II|Winston Churchill|John F. Kennedy|Abraham Lincoln|Lénine|Mao Zedong|Ramsès II|Alexandre le Grand|Attila|Spartacus|Cyrano de Bergerac|Le Comte de Monte-Cristo|Montaigne|Blaise Pascal|Kant|Spinoza|Érasme|Martin Luther|Jean Calvin|Zwingli|Rabelais|La Fontaine|Racine|Corneille|Flaubert|Émile Zola|Balzac|Maupassant|Stendhal|Alexandre Dumas|Jules Verne|George Sand|Colette|Marguerite Duras|Saint-Exupéry|Ramuz|Blaise Cendrars|Tolstoï|Dostoïevski|Goethe|Cervantes|Hemingway|Agatha Christie|Hercule Poirot|Arsène Lupin|Jane Austen|Oscar Wilde|Edgar Allan Poe|Mark Twain|Tolkien|J.K. Rowling|George Orwell|Gabriel García Márquez|Botticelli|Raphaël|Le Caravage|Vermeer|Goya|Delacroix|Renoir|Cézanne|Gauguin|Henri Matisse|Magritte|Kandinsky|Klimt|Edvard Munch|Chagall|Rodin|Ferdinand Hodler|Jean Tinguely|Niki de Saint Phalle|Banksy|Keith Haring|Gaudí|Gustave Eiffel|Wagner|Verdi|Tchaïkovski|Debussy|Ravel|Charles Aznavour|Georges Brassens|Claude François|France Gall|Madonna|Elton John|Les Rolling Stones|Louis Armstrong|Ella Fitzgerald|Nina Simone|Ray Charles|Céline Dion|Daft Punk|Alain Delon|Jean Gabin|Louis de Funès|Brigitte Bardot|Catherine Deneuve|Jean-Paul Belmondo|Bourvil|Coluche|Steven Spielberg|Stanley Kubrick|Federico Fellini|Clint Eastwood|Marlon Brando|Humphrey Bogart|Greta Garbo|Buster Keaton|Meryl Streep|Leonardo DiCaprio|Don Corleone|Rocky Balboa|Forrest Gump|Le Joker|Terminator|Vercingétorix|Clovis|Henri IV|Richelieu|Robespierre|La Fayette|Louis XVI|Bismarck|Garibaldi|Staline|Franklin D. Roosevelt|François Mitterrand|Barack Obama|Angela Merkel|Margaret Thatcher|La reine Victoria|Henri VIII|Pierre le Grand|Catherine II|Raspoutine|Fidel Castro|Simón Bolívar|Sitting Bull|Toussaint Louverture|Rosa Parks|Malcolm X|Le dalaï-lama|Jean-Paul II|Moïse|Noé|Adam et Ève|Hannibal|Néron|Charles Quint|Vasco de Gama|Magellan|Roald Amundsen|Jacques-Yves Cousteau|Bertrand Piccard|Youri Gagarine|Copernic|Kepler|Lavoisier|Pavlov|Alexander Fleming`};
+const P=Object.fromEntries(Object.entries(PERSOS).map(([k,v])=>[k,v.split("|")]));
+console.assert(Object.values(P).every(v=>v.length>=150&&new Set(v).size===v.length),"Personnages : liste trop courte ou doublon");
+const NIV={facile:["Facile","dès 6 ans, en images"],moyen:["Moyen","dès 9 ans"],difficile:["Difficile","adultes"]};
+const MIN=3,MAX=8,INTRUS=3,LET="ABCDEFGHIJK";
+const $=id=>document.getElementById(id);
+const tete=`<svg viewBox="0 0 120 120" aria-hidden="true"><path d="M60 8C30 8 12 28 12 54c0 16 8 26 18 31v15c0 6 5 10 10 10h40c5 0 10-4 10-10V85c10-5 18-15 18-31C108 28 90 8 60 8z" fill="#fff7ea" stroke="#1b1340" stroke-width="5"/><circle cx="40" cy="56" r="13" fill="#1b1340"/><circle cx="80" cy="56" r="13" fill="#1b1340"/><circle cx="40" cy="56" r="5" fill="#ffa21f"/><circle cx="80" cy="56" r="5" fill="#ffa21f"/><path d="M60 68l-7 11h14z" fill="#1b1340"/><path d="M44 92v12M54 92v14M66 92v14M76 92v12" stroke="#1b1340" stroke-width="4"/><path d="M60 16c6 6 6 12 0 16-6-4-6-10 0-16zM30 28c7 1 10 6 8 11-6 0-9-5-8-11zM90 28c-7 1-10 6-8 11 6 0 9-5 8-11z" fill="#ff5fa2"/></svg>`;
+const montre=(nom,niv)=>{const m=niv==="facile"&&nom.match(/^(\S+) (.+)$/);return m?`<em>${m[1]}</em><b>${m[2]}</b>`:`<b>${nom}</b>`};
+const melange=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+
+// vue : home | deal | play | table | solution ; ouvert = la carte du joueur k est visible
+let S={nb:4,niv:"facile",jeu:null,piles:{}};
+try{const x=JSON.parse(localStorage.getItem("calaveras"));if(x&&x.nb)S=x}catch(e){}
+S.piles=S.piles||{};
+if(S.jeu)S.jeu.ouvert=false; // ne jamais rouvrir sur une carte visible
+const garder=()=>{try{localStorage.setItem("calaveras",JSON.stringify(S))}catch(e){}};
+
+function nouvelle(){
+  // On pioche dans une pile par niveau : un personnage ne revient qu'une fois toute la pile passée.
+  const n=S.nb+INTRUS,tous=P[S.niv];
+  let p=(S.piles[S.niv]||[]).filter(x=>tous.includes(x));
+  if(p.length<n)p=p.concat(melange(tous.filter(x=>!p.includes(x))));
+  const tir=p.slice(0,n);S.piles[S.niv]=p.slice(n);
+  S.jeu={niv:S.niv,joueurs:tir.slice(0,S.nb),table:melange(tir),k:0,ouvert:false,ok:[],vue:"deal"};
+  voir("deal");
+}
+function voir(v){
+  if(S.jeu)S.jeu.vue=v;
+  for(const id of["home","deal","play","table","solution"])$(id).hidden=id!==v;
+  ({home:accueil,deal:donne,play:jeu,table:tableau,solution:solution})[v]();
+  garder();scrollTo(0,0);
+}
+function accueil(){
+  $("nbv").textContent=S.nb;
+  $("levels").innerHTML=Object.entries(NIV).map(([k,[t,a]])=>`<button data-lv="${k}" aria-pressed="${k===S.niv}"><b>${t}</b><span>${a}</span></button>`).join("");
+  $("resume").hidden=!S.jeu;
+}
+function donne(){
+  const j=S.jeu,n=j.joueurs.length;
+  $("dealn").textContent=`Carte ${j.k+1} sur ${n}`;
+  $("dealwho").textContent=`Joueur ${j.k+1}`;
+  $("dealtip").textContent=j.ouvert?(j.niv==="facile"?"Dessine ce personnage sur ton ardoise.":"Écris ce personnage sur ton ardoise."):"Prends l'appareil, sans le montrer aux autres.";
+  $("slot").innerHTML=j.ouvert?`<div class="perso">${montre(j.joueurs[j.k],j.niv)}</div>`:`<div class="perso dos">${tete}<p>Touche le bouton pour voir ta carte</p></div>`;
+  $("dealbtn").textContent=j.ouvert?(j.k<n-1?`C'est noté ! Au joueur ${j.k+2}`:"C'est noté ! On joue"):"Voir ma carte";
+  $("dots").innerHTML=j.joueurs.map((_,i)=>`<i class="${i<j.k?"ok":i===j.k?"now":""}"></i>`).join("");
+}
+function jeu(){
+  $("s1").textContent=S.jeu.niv==="facile"?"Chacun a dessiné son personnage sur son ardoise.":"Chacun a écrit son personnage sur son ardoise.";
+}
+function tableau(){
+  const j=S.jeu;
+  $("tabn").textContent=`${j.joueurs.length} joueurs, ${j.table.length-j.joueurs.length} intrus`;
+  $("grid").innerHTML=j.table.map((p,i)=>`<div><span class="l">${LET[i]}</span>${montre(p,j.niv)}</div>`).join("");
+}
+function solution(){
+  const j=S.jeu;
+  $("sol").innerHTML=j.joueurs.map((p,i)=>`<button data-i="${i}" aria-pressed="${j.ok.includes(i)}"><i>${j.ok.includes(i)?"✓":""}</i><span>Joueur ${i+1} : <b>${LET[j.table.indexOf(p)]}</b> ${p}</span></button>`).join("");
+  const t=j.ok.length,n=j.joueurs.length;
+  $("score").textContent=`${t} sur ${n}`+(t===n?" : victoire !":"");
+}
+
+$("moins").onclick=()=>{S.nb=Math.max(MIN,S.nb-1);accueil();garder()};
+$("plus").onclick=()=>{S.nb=Math.min(MAX,S.nb+1);accueil();garder()};
+$("levels").onclick=e=>{const b=e.target.closest("button");if(b){S.niv=b.dataset.lv;accueil();garder()}};
+$("start").onclick=nouvelle;
+$("resume").onclick=()=>voir(S.jeu.vue==="home"?"deal":S.jeu.vue);
+$("dealbtn").onclick=()=>{const j=S.jeu;if(!j.ouvert)j.ouvert=true;else{j.ouvert=false;if(++j.k>=j.joueurs.length){j.k=j.joueurs.length-1;return voir("play")}}voir("deal")};
+$("back").onclick=()=>{S.jeu.k=0;S.jeu.ouvert=false;voir("deal")};
+$("totable").onclick=()=>voir("table");
+$("tosol").onclick=()=>voir("solution");
+$("totab").onclick=()=>voir("table");
+$("sol").onclick=e=>{const b=e.target.closest("button");if(!b)return;const i=+b.dataset.i,o=S.jeu.ok;o.includes(i)?o.splice(o.indexOf(i),1):o.push(i);solution();garder()};
+$("again").onclick=()=>{S.nb=S.jeu.joueurs.length;S.niv=S.jeu.niv;voir("home")};
+for(const b of document.querySelectorAll("[data-home]"))b.onclick=()=>{S.jeu.ouvert=false;voir("home")};
+S.jeu&&S.jeu.vue!=="home"?voir(S.jeu.vue):voir("home");
+}
+</script>
+</body>
+</html>
